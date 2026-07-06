@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f1113" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Songbook" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Campfire Songbook</title>
+</head>
+<body>
+
+  <!-- ============================ SONG LIST VIEW ============================ -->
+  <section id="view-list" class="view active">
+    <header class="topbar">
+      <h1 class="app-title">🔥 Songbook</h1>
+      <div class="topbar-actions">
+        <button id="btn-menu" class="icon-btn" aria-label="Menu" title="Backup / settings">⋮</button>
+      </div>
+    </header>
+
+    <div class="search-wrap">
+      <input id="search-input" class="search-input" type="search" inputmode="search"
+             placeholder="Search title or artist…" autocomplete="off" aria-label="Search songs" />
+    </div>
+
+    <div class="sort-wrap">
+      <label for="sort-select" class="sort-label">Sort</label>
+      <select id="sort-select" class="sort-select" aria-label="Sort songs">
+        <option value="title">Title A–Z</option>
+        <option value="artist">Artist A–Z</option>
+        <option value="recent">Recently added</option>
+      </select>
+      <span id="song-count" class="song-count"></span>
+    </div>
+
+    <ul id="song-list" class="song-list"></ul>
+    <p id="empty-state" class="empty-state" hidden>No songs yet. Tap ➕ to add your first one.</p>
+
+    <button id="btn-add" class="fab" aria-label="Add song" title="Add song">＋</button>
+  </section>
+
+  <!-- ============================ SONG DETAIL VIEW ============================ -->
+  <section id="view-detail" class="view">
+    <header class="topbar">
+      <button class="icon-btn back-btn" data-nav="list" aria-label="Back to list">‹</button>
+      <div class="topbar-spacer"></div>
+      <button id="detail-edit" class="text-btn">Edit</button>
+      <button id="detail-delete" class="text-btn danger">Delete</button>
+    </header>
+
+    <div class="detail-body">
+      <h2 id="detail-title" class="detail-title"></h2>
+      <p id="detail-artist" class="detail-artist"></p>
+
+      <div class="key-panel">
+        <div class="key-block">
+          <span class="key-caption">Key</span>
+          <div class="key-stepper">
+            <button id="key-down" class="step-btn" aria-label="Transpose down">−</button>
+            <span id="key-current" class="key-current">C</span>
+            <button id="key-up" class="step-btn" aria-label="Transpose up">＋</button>
+          </div>
+          <button id="key-reset" class="mini-btn" hidden>reset</button>
+        </div>
+        <div class="rhythm-block">
+          <span class="key-caption">Strum</span>
+          <span id="detail-rhythm" class="rhythm-value">—</span>
+        </div>
+      </div>
+
+      <div class="chips-section">
+        <span class="section-label">Chords</span>
+        <div id="detail-chords" class="chord-chips"></div>
+      </div>
+
+      <button id="btn-perform" class="perform-btn">▶  VIEW / PERFORM</button>
+
+      <div class="section-label">Preview</div>
+      <div id="detail-preview" class="song-render preview"></div>
+    </div>
+  </section>
+
+  <!-- ============================ EDIT / ADD VIEW ============================ -->
+  <section id="view-edit" class="view">
+    <header class="topbar">
+      <button class="icon-btn back-btn" id="edit-cancel" aria-label="Cancel">✕</button>
+      <h2 id="edit-heading" class="topbar-title">New Song</h2>
+      <button id="edit-save" class="text-btn accent">Save</button>
+    </header>
+
+    <form id="edit-form" class="edit-form" autocomplete="off">
+      <label class="field">
+        <span class="field-label">Title</span>
+        <input id="f-title" class="field-input" type="text" required placeholder="Song title" />
+      </label>
+
+      <label class="field">
+        <span class="field-label">Artist</span>
+        <input id="f-artist" class="field-input" type="text" placeholder="Artist / band" />
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">Default key</span>
+          <select id="f-key" class="field-input"></select>
+        </label>
+        <label class="field">
+          <span class="field-label">Strum pattern</span>
+          <input id="f-rhythm" class="field-input" type="text" placeholder="e.g. D-DU-UDU" />
+        </label>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Lyrics &amp; chords</span>
+        <div class="chord-palette" id="chord-palette" aria-label="Insert chord"></div>
+        <textarea id="f-lyrics" class="field-input lyrics-area" rows="12"
+          placeholder="[Am]Type lyrics with [C]chords in brackets…&#10;Tap a chord above to insert it at the cursor."></textarea>
+        <button type="button" id="toggle-preview" class="mini-btn">Show preview ▾</button>
+        <div id="edit-preview" class="song-render preview edit-preview" hidden></div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Chords used <small>(auto-detected, editable)</small></span>
+        <input id="f-chords" class="field-input" type="text" placeholder="Am, C, G, F" />
+        <button type="button" id="rederive-chords" class="mini-btn">↻ Re-detect from lyrics</button>
+      </div>
+
+      <label class="field">
+        <span class="field-label">Tags <small>(optional, comma separated)</small></span>
+        <input id="f-tags" class="field-input" type="text" placeholder="easy, singalong" />
+      </label>
+    </form>
+  </section>
+
+  <!-- ============================ PERFORMANCE VIEW ============================ -->
+  <section id="view-perform" class="view perform">
+    <div id="perform-scroll" class="perform-scroll">
+      <div class="perform-inner">
+        <h2 id="perform-title" class="perform-title"></h2>
+        <div id="perform-render" class="song-render perform-render"></div>
+        <div class="perform-endpad"></div>
+      </div>
+    </div>
+
+    <div id="perform-controls" class="perform-controls">
+      <button id="perform-exit" class="pc-btn" aria-label="Exit performance">✕</button>
+      <div class="pc-group">
+        <span class="pc-caption">Font</span>
+        <button id="font-down" class="pc-btn" aria-label="Smaller font">A−</button>
+        <button id="font-up" class="pc-btn" aria-label="Larger font">A＋</button>
+      </div>
+      <div class="pc-group pc-strum">
+        <span class="pc-caption">Strum</span>
+        <span id="perform-rhythm" class="pc-rhythm">—</span>
+      </div>
+      <div class="pc-group">
+        <span class="pc-caption">Scroll</span>
+        <button id="speed-down" class="pc-btn" aria-label="Slower">🐢</button>
+        <button id="play-toggle" class="pc-btn play" aria-label="Play/pause auto-scroll">▶</button>
+        <button id="speed-up" class="pc-btn" aria-label="Faster">🐇</button>
+      </div>
+    </div>
+    <div id="perform-hint" class="perform-hint">Tap anywhere to pause / resume · controls hide automatically</div>
+  </section>
+
+  <!-- ============================ CHORD DIAGRAM MODAL ============================ -->
+  <div id="chord-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal aria-label="Close">✕</button>
+      <h3 id="chord-modal-name" class="chord-modal-name"></h3>
+      <div id="chord-diagram" class="chord-diagram"></div>
+      <p id="chord-modal-note" class="chord-modal-note"></p>
+    </div>
+  </div>
+
+  <!-- ============================ BACKUP / MENU MODAL ============================ -->
+  <div id="menu-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal aria-label="Close">✕</button>
+      <h3 class="chord-modal-name">Backup &amp; data</h3>
+      <button id="btn-export" class="wide-btn">⬇  Export songs (JSON)</button>
+      <button id="btn-import" class="wide-btn">⬆  Import songs (JSON)</button>
+      <input id="import-file" type="file" accept="application/json,.json" hidden />
+      <p class="menu-note">Export saves all your songs to a file — your only backup, since nothing is stored online. Import lets you restore or move your songbook to another device.</p>
+      <p id="menu-status" class="menu-status"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="js/chords.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

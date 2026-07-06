@@ -1,0 +1,122 @@
+[
+  {
+    "id": "a1f0c2e4-1b23-4d56-8a90-111111111111",
+    "title": "Kumbaya",
+    "artist": "Traditional",
+    "default_key": "C",
+    "chords_used": ["C", "F", "G"],
+    "lyrics_raw": "[C]Kumbaya my [F]Lord, kum[C]baya\n[C]Kumbaya my [F]Lord, kum[G]baya\n[C]Kumbaya my [F]Lord, kum[C]baya\n[F]Oh [C]Lord, kum[G]ba[C]ya\n\n[C]Someone's singing [F]Lord, kum[C]baya\n[C]Someone's singing [F]Lord, kum[G]baya\n[C]Someone's singing [F]Lord, kum[C]baya\n[F]Oh [C]Lord, kum[G]ba[C]ya\n\n[C]Someone's praying [F]Lord, kum[C]baya\n[C]Someone's praying [F]Lord, kum[G]baya\n[C]Someone's praying [F]Lord, kum[C]baya\n[F]Oh [C]Lord, kum[G]ba[C]ya",
+    "rhythm_pattern": "D-D-DU",
+    "tags": ["easy", "singalong", "3-chords"],
+    "created_at": "2026-07-06T10:00:00.000Z",
+    "updated_at": "2026-07-06T10:00:00.000Z"
+  },
+  {
+    "id": "a1f0c2e4-1b23-4d56-8a90-222222222222",
+    "title": "Michael, Row the Boat Ashore",
+    "artist": "Traditional",
+    "default_key": "C",
+    "chords_used": ["C", "F", "G"],
+    "lyrics_raw": "[C]Michael, row the boat a[F]sho[C]re, halle[Em]lu[Dm]jah\n[C]Michael, row the boat a[F]shore, halle[G]lu[C]jah\n\n[C]Sister, help to trim the [F]sail, halle[C]lujah\n[C]Sister, help to trim the [G]sail, halle[C]lujah\n\n[C]River Jordan is chilly and [F]cold, halle[C]lujah\n[C]Chills the body but not the [G]soul, halle[C]lujah",
+    "rhythm_pattern": "D-DU-DU",
+    "tags": ["easy", "singalong"],
+    "created_at": "2026-07-06T10:01:00.000Z",
+    "updated_at": "2026-07-06T10:01:00.000Z"
+  },
+  {
+    "id": "a1f0c2e4-1b23-4d56-8a90-333333333333",
+    "title": "She'll Be Coming 'Round the Mountain",
+    "artist": "Traditional",
+    "default_key": "C",
+    "chords_used": ["C", "F", "G7"],
+    "lyrics_raw": "[C]She'll be coming 'round the mountain when she comes\n[C]She'll be coming 'round the mountain when she [G7]comes\n[C]She'll be coming 'round the [F]mountain, she'll be coming 'round the [C]mountain\nShe'll be coming 'round the [G7]mountain when she [C]comes\n\n[C]She'll be driving six white horses when she comes\n[C]She'll be driving six white horses when she [G7]comes\n[C]She'll be driving six white [F]horses, she'll be driving six white [C]horses\nShe'll be driving six white [G7]horses when she [C]comes\n\n[C]Oh we'll all go out to meet her when she comes\n[C]Oh we'll all go out to meet her when she [G7]comes\n[C]Oh we'll all go out to [F]meet her, we'll all go out to [C]meet her\nWe'll all go out to [G7]meet her when she [C]comes",
+    "rhythm_pattern": "D DU D DU",
+    "tags": ["easy", "singalong", "3-chords"],
+    "created_at": "2026-07-06T10:02:00.000Z",
+    "updated_at": "2026-07-06T10:02:00.000Z"
+  },
+  {
+    "id": "a1f0c2e4-1b23-4d56-8a90-444444444444",
+    "title": "This Little Light of Mine",
+    "artist": "Traditional",
+    "default_key": "C",
+    "chords_used": ["C", "F", "G"],
+    "lyrics_raw": "[C]This little light of mine, I'm gonna let it shine\n[F]This little light of [C]mine, I'm gonna let it shine\n[G]This little light of [C]mine, I'm gonna let it [F]shine\nLet it [C]shine, let it [G]shine, let it [C]shine\n\n[C]Hide it under a bushel? No! I'm gonna let it shine\n[F]Hide it under a bushel? [C]No! I'm gonna let it shine\n[G]Hide it under a bushel? [C]No! I'm gonna let it [F]shine\nLet it [C]shine, let it [G]shine, let it [C]shine\n\n[C]Don't let anyone blow it out, I'm gonna let it shine\n[F]Don't let anyone blow it [C]out, I'm gonna let it shine\n[G]Don't let anyone blow it [C]out, I'm gonna let it [F]shine\nLet it [C]shine, let it [G]shine, let it [C]shine",
+    "rhythm_pattern": "D-DU-UDU",
+    "tags": ["easy", "singalong", "3-chords"],
+    "created_at": "2026-07-06T10:03:00.000Z",
+    "updated_at": "2026-07-06T10:03:00.000Z"
+  },
+  {
+    "id": "a1f0c2e4-1b23-4d56-8a90-555555555555",
+    "title": "Amazing Grace",
+    "artist": "John Newton (Traditional)",
+    "default_key": "G",
+    "chords_used": ["G", "C", "D"],
+    "lyrics_raw": "A[G]mazing [G7]grace, how [C]sweet the [G]sound\nThat [G]saved a wretch like [D]me\nI [G]once was [G7]lost, but [C]now am [G]found\nWas [G]blind, but [D]now I [G]see\n\n'Twas [G]grace that [G7]taught my [C]heart to [G]fear\nAnd [G]grace my fears re[D]lieved\nHow [G]precious [G7]did that [C]grace ap[G]pear\nThe [G]hour I [D]first be[G]lieved\n\nWhen [G]we've been [G7]there ten [C]thousand [G]years\nBright [G]shining as the [D]sun\nWe've [G]no less [G7]days to [C]sing God's [G]praise\nThan [G]when we'd [D]first be[G]gun",
+    "rhythm_pattern": "D - D - D (3/4 waltz)",
+    "tags": ["easy", "singalong", "hymn"],
+    "created_at": "2026-07-06T10:04:00.000Z",
+    "updated_at": "2026-07-06T10:04:00.000Z"
+  },
+  {
+    "id": "a1f0c2e4-1b23-4d56-8a90-666666666666",
+    "title": "Swing Low, Sweet Chariot",
+    "artist": "Traditional Spiritual",
+    "default_key": "G",
+    "chords_used": ["G", "C", "D"],
+    "lyrics_raw": "[G]Swing low, sweet [C]chari[G]ot\nComing for to carry me [D]home\n[G]Swing low, sweet [C]chari[G]ot\nComing for to [D]carry me [G]home\n\nI [G]looked over Jordan and [C]what did I [G]see\nComing for to carry me [D]home\nA [G]band of angels [C]coming after [G]me\nComing for to [D]carry me [G]home\n\n[G]Swing low, sweet [C]chari[G]ot\nComing for to carry me [D]home\n[G]Swing low, sweet [C]chari[G]ot\nComing for to [D]carry me [G]home",
+    "rhythm_pattern": "D-DU--DU",
+    "tags": ["easy", "singalong", "spiritual"],
+    "created_at": "2026-07-06T10:05:00.000Z",
+    "updated_at": "2026-07-06T10:05:00.000Z"
+  },
+  {
+    "id": "a1f0c2e4-1b23-4d56-8a90-777777777777",
+    "title": "When the Saints Go Marching In",
+    "artist": "Traditional",
+    "default_key": "G",
+    "chords_used": ["G", "C", "D7"],
+    "lyrics_raw": "[G]Oh when the saints go marching in\n[G]Oh when the saints go marching [D7]in\n[G]Oh how I [G7]want to be in that [C]number\n[G]When the [D7]saints go marching [G]in\n\n[G]Oh when the sun refused to shine\n[G]Oh when the sun refused to [D7]shine\n[G]Oh how I [G7]want to be in that [C]number\n[G]When the [D7]sun refused to [G]shine\n\n[G]Oh when the trumpet sounds its call\n[G]Oh when the trumpet sounds its [D7]call\n[G]Oh how I [G7]want to be in that [C]number\n[G]When the [D7]trumpet sounds its [G]call",
+    "rhythm_pattern": "D DU D DU",
+    "tags": ["easy", "singalong", "upbeat"],
+    "created_at": "2026-07-06T10:06:00.000Z",
+    "updated_at": "2026-07-06T10:06:00.000Z"
+  },
+  {
+    "id": "a1f0c2e4-1b23-4d56-8a90-888888888888",
+    "title": "Oh! Susanna",
+    "artist": "Stephen Foster",
+    "default_key": "C",
+    "chords_used": ["C", "F", "G7"],
+    "lyrics_raw": "I [C]come from Alabama with my [F]banjo on my [C]knee\nI'm [C]going to Louisiana my [G7]true love for to [C]see\nIt [C]rained all night the day I left, the [F]weather it was [C]dry\nThe [C]sun so hot I froze to death, Su[G7]sanna don't you [C]cry\n\nOh, Su[F]sanna, oh [C]don't you cry for [G7]me\nFor I [C]come from Alabama with my [F]banjo [G7]on my [C]knee",
+    "rhythm_pattern": "D DU DU",
+    "tags": ["easy", "singalong", "3-chords"],
+    "created_at": "2026-07-06T10:07:00.000Z",
+    "updated_at": "2026-07-06T10:07:00.000Z"
+  },
+  {
+    "id": "a1f0c2e4-1b23-4d56-8a90-999999999999",
+    "title": "Oh My Darling, Clementine",
+    "artist": "Traditional",
+    "default_key": "G",
+    "chords_used": ["G", "D7"],
+    "lyrics_raw": "In a [G]cavern, in a canyon, exca[D7]vating for a mine\nDwelt a [G]miner, forty-niner, and his [D7]daughter Clemen[G]tine\n\nOh my [G]darling, oh my darling, oh my [D7]darling Clementine\nYou are [G]lost and gone forever, dreadful [D7]sorry Clemen[G]tine\n\nLight she [G]was and like a fairy, and her [D7]shoes were number nine\nHerring [G]boxes without topses, sandals [D7]were for Clemen[G]tine\n\nOh my [G]darling, oh my darling, oh my [D7]darling Clementine\nYou are [G]lost and gone forever, dreadful [D7]sorry Clemen[G]tine",
+    "rhythm_pattern": "D - D - D (3/4 waltz)",
+    "tags": ["easy", "singalong", "2-chords"],
+    "created_at": "2026-07-06T10:08:00.000Z",
+    "updated_at": "2026-07-06T10:08:00.000Z"
+  },
+  {
+    "id": "a1f0c2e4-1b23-4d56-8a90-aaaaaaaaaaaa",
+    "title": "Down by the Riverside",
+    "artist": "Traditional Spiritual",
+    "default_key": "G",
+    "chords_used": ["G", "C", "D7"],
+    "lyrics_raw": "Gonna [G]lay down my sword and shield\nDown by the [C]riverside, down by the [G]riverside\nDown by the riverside\nGonna [G]lay down my sword and shield\nDown by the [D7]riverside\nAin't gonna study [G]war no more\n\nI ain't gonna [G]study war no more\nAin't gonna [C]study war no [G]more\nAin't gonna study war no more\nI ain't gonna [G]study war no more\nAin't gonna [D7]study war no [G]more",
+    "rhythm_pattern": "D DU D DU",
+    "tags": ["easy", "singalong", "spiritual"],
+    "created_at": "2026-07-06T10:09:00.000Z",
+    "updated_at": "2026-07-06T10:09:00.000Z"
+  }
+]
