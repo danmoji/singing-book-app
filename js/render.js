@@ -45,8 +45,9 @@
    * @param {string} lyricsRaw
    * @param {number} semitones  transposition offset to apply to chord names
    * @param {boolean} tappable  wrap chords in tappable buttons (detail view)
+   * @param {boolean} hideChords  when truthy, render lyric-only (no chord rows)
    */
-  function render(lyricsRaw, semitones, tappable) {
+  function render(lyricsRaw, semitones, tappable, hideChords) {
     semitones = semitones || 0;
     const lines = (lyricsRaw || '').split('\n');
     let html = '';
@@ -55,6 +56,14 @@
       if (line.trim() === '') { html += '<div class="ln blank"></div>'; continue; }
 
       const chunks = parseLine(line);
+
+      // Hide-chords mode: emit only the joined lyric text, no chord row.
+      if (hideChords) {
+        const text = chunks.map(c => c.text).join('');
+        html += '<div class="ln lyric-only">' + esc(text) + '</div>';
+        continue;
+      }
+
       const hasChords = chunks.some(c => c.chord);
 
       if (!hasChords) {
