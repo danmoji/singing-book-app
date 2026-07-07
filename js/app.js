@@ -15,16 +15,10 @@
     viewKey: null,        // currently selected display key (transposed)
     editingId: null,      // id of song being edited, or null for new
     perform: {
-      playing: false,
-      counting: false,
-      bpm: 100,
       mode: 'normal',
       fontPx: 22,
-      raf: null,
-      lastTs: 0,
       wakeLock: null,
-      hideTimer: null,
-      acc: 0
+      hideTimer: null
     }
   };
 
@@ -260,9 +254,6 @@
     $('#f-artist').value = song ? song.artist : '';
     populateKeySelect($('#f-key'), song ? song.default_key : 'C');
     $('#f-rhythm').value = song ? song.rhythm_pattern : '';
-    $('#f-bpm').value = song && song.bpm != null ? song.bpm : '';
-    $('#f-beats').value = song && song.beats_per_measure != null ? song.beats_per_measure : '';
-    $('#f-countin').value = song && song.count_in_beats != null ? song.count_in_beats : '';
     $('#f-lyrics').value = song ? song.lyrics_raw : '';
     $('#f-chords').value = song ? (song.chords_used || []).join(', ') : '';
     $('#f-tags').value = song ? (song.tags || []).join(', ') : '';
@@ -327,9 +318,6 @@
       artist: $('#f-artist').value.trim(),
       default_key: $('#f-key').value,
       rhythm_pattern: $('#f-rhythm').value.trim(),
-      bpm: $('#f-bpm').value,
-      beats_per_measure: $('#f-beats').value,
-      count_in_beats: $('#f-countin').value,
       lyrics_raw: $('#f-lyrics').value,
       chords_used: chords,
       tags
@@ -355,14 +343,10 @@
   function enterPerform() {
     const s = state.current;
     const delta = currentDelta();
-    $('#perform-title').textContent = s.title || '';
     $('#perform-rhythm').textContent = s.rhythm_pattern || '—';
     const box = $('#perform-render');
     box.innerHTML = window.Render.render(s.lyrics_raw, delta, false, s.hide_chords);
-    state.perform.bpm = (state.current.bpm) || 100;
-    $('#bpm-val').textContent = state.perform.bpm;
     $('#perform-scroll').scrollTop = 0;
-    stopScroll();
     show('view-perform');
     applyFormat(PREF.formatMode);
     requestWakeLock();
@@ -370,7 +354,6 @@
   }
 
   function exitPerform() {
-    stopScroll();
     releaseWakeLock();
     show('view-detail');
   }
@@ -403,8 +386,7 @@
     const render = $('#perform-render');
     const maxPx = Math.max(10, PREF.fontSize);
     const avail = scroll.clientHeight
-      - (parseFloat(getComputedStyle(scroll).paddingTop) + parseFloat(getComputedStyle(scroll).paddingBottom))
-      - $('#perform-title').offsetHeight - 24;
+      - (parseFloat(getComputedStyle(scroll).paddingTop) + parseFloat(getComputedStyle(scroll).paddingBottom));
     let lo = 10, hi = maxPx, best = 10;
     while (lo <= hi) {
       const mid = Math.floor((lo + hi) / 2);
@@ -415,73 +397,7 @@
     setRenderFont(best);
   }
 
-  function toggleScroll() {
-    if (state.perform.playing || state.perform.counting) stopScroll();
-    else startScroll();
-  }
-
-  function startScroll() {
-    const sc = $('#perform-scroll');
-    if (sc.scrollTop >= sc.scrollHeight - sc.clientHeight - 2) sc.scrollTop = 0;
-    $('#play-toggle').textContent = '⏸';
-    $('#play-toggle').classList.add('on');
-
-    const s = state.current;
-    const beats = (s.count_in_beats != null) ? s.count_in_beats : (s.beats_per_measure || 4);
-    state.perform.counting = true;
-    window.Metronome.countIn({
-      bpm: state.perform.bpm,
-      beats: beats,
-      onDone: () => {
-        state.perform.counting = false;
-        beginScrollLoop();
-      }
-    });
-  }
-
-  function beginScrollLoop() {
-    const sc = $('#perform-scroll');
-    // Nothing to scroll (e.g. Fit mode fits everything): stay put.
-    if (sc.scrollHeight - sc.clientHeight <= 1) { stopScroll(); return; }
-    state.perform.playing = true;
-    state.perform.lastTs = 0;
-    state.perform.acc = 0;
-    const step = (ts) => {
-      if (!state.perform.playing) return;
-      if (!state.perform.lastTs) state.perform.lastTs = ts;
-      const dt = ts - state.perform.lastTs;
-      state.perform.lastTs = ts;
-      // px/sec derived from BPM, scaled by rendered font size for consistent feel.
-      const pxPerBeat = state.perform.fontPx * 0.9;
-      const pxPerSec = (state.perform.bpm / 60) * pxPerBeat;
-      state.perform.acc += (pxPerSec * dt) / 1000;
-      if (state.perform.acc >= 1) {
-        const whole = Math.floor(state.perform.acc);
-        sc.scrollTop += whole;
-        state.perform.acc -= whole;
-      }
-      if (sc.scrollTop >= sc.scrollHeight - sc.clientHeight - 1) { stopScroll(); return; }
-      state.perform.raf = requestAnimationFrame(step);
-    };
-    state.perform.raf = requestAnimationFrame(step);
-  }
-
-  function stopScroll() {
-    state.perform.playing = false;
-    state.perform.counting = false;
-    window.Metronome.stop();
-    if (state.perform.raf) cancelAnimationFrame(state.perform.raf);
-    state.perform.raf = null;
-    $('#play-toggle').textContent = '▶';
-    $('#play-toggle').classList.remove('on');
-  }
-
-  function changeBpm(dir) {
-    state.perform.bpm = Math.max(30, Math.min(300, state.perform.bpm + dir * 2));
-    $('#bpm-val').textContent = state.perform.bpm;
-  }
-
-  // Auto-hide the control bar; tapping the song area toggles scroll.
+  // Auto-hide the control bar; tapping the song area reveals it again.
   function scheduleHideControls() {
     clearTimeout(state.perform.hideTimer);
     $('#perform-controls').classList.remove('hidden');
@@ -626,9 +542,6 @@
 
     // Performance
     $('#perform-exit').addEventListener('click', exitPerform);
-    $('#play-toggle').addEventListener('click', (e) => { e.stopPropagation(); toggleScroll(); scheduleHideControls(); });
-    $('#bpm-up').addEventListener('click', (e) => { e.stopPropagation(); changeBpm(1); scheduleHideControls(); });
-    $('#bpm-down').addEventListener('click', (e) => { e.stopPropagation(); changeBpm(-1); scheduleHideControls(); });
     $('#font-up').addEventListener('click', (e) => { e.stopPropagation(); PREF.fontSize = Math.min(48, PREF.fontSize + 2); setRenderFont(PREF.fontSize); scheduleHideControls(); });
     $('#font-down').addEventListener('click', (e) => { e.stopPropagation(); PREF.fontSize = Math.max(12, PREF.fontSize - 2); setRenderFont(PREF.fontSize); scheduleHideControls(); });
     $$('#fmt-toggle .seg-btn').forEach(b =>
@@ -636,8 +549,8 @@
     window.addEventListener('resize', () => {
       if ($('#view-perform').classList.contains('active') && state.perform.mode === 'fit') autoFit();
     });
-    // Tap song area toggles scroll + reveals controls.
-    $('#perform-scroll').addEventListener('click', () => { toggleScroll(); scheduleHideControls(); });
+    // Tap song area reveals the controls.
+    $('#perform-scroll').addEventListener('click', scheduleHideControls);
 
     // Backup
     $('#set-font-up').addEventListener('click', () => { PREF.fontSize = Math.min(48, PREF.fontSize + 2); syncSettingsUI(); });

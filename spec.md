@@ -123,12 +123,6 @@ Requirements:
   as a reminder without competing with the lyrics for attention.
 - **Dark mode / high-contrast mode** by default or toggleable — important for
   actual night-time campfire use.
-- **Auto-scroll**: a play/pause control that scrolls the lyrics upward at a
-  steady, adjustable speed (slider or +/- buttons for speed), so the whole
-  song can be read hands-free without manual scrolling while playing.
-  - Auto-scroll speed should be adjustable on the fly (e.g. tap +/- during
-    playback) since songs vary in tempo.
-  - Tapping the screen pauses/resumes auto-scroll.
 - Since the transposed key was already chosen in Song Detail View before
   entering VIEW mode, Performance View just renders that already-transposed
   chord/lyric content — no controls needed for key changes mid-performance,
@@ -180,7 +174,7 @@ Requirements:
 ```
 Song List (search) 
    -> tap song -> Song Detail (pick key, see chords) 
-        -> tap VIEW -> Performance View (auto-scroll, large text)
+        -> tap VIEW -> Performance View (large text)
         -> tap Edit -> Add/Edit Song form
    -> tap "+" -> Add/Edit Song form (new)
 ```
@@ -256,7 +250,6 @@ Song List (search)
    - Chord parsing + transposition engine (§7).
    - Chord-above-lyric rendering engine for both Song Detail preview and
      Performance View.
-   - Auto-scroll engine with adjustable speed and play/pause.
    - Built-in chord diagram data library + lookup/render logic (§5.6),
      including matching against the currently transposed chord name.
    - Import/Export to/from JSON.

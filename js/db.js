@@ -92,18 +92,9 @@
 
   function nowISO() { return new Date().toISOString(); }
 
-  // Coerce to a number within [min,max]; fall back to def when blank/invalid.
-  function clampNum(v, min, max, def) {
-    if (v === undefined || v === null || v === '') return def;
-    const n = Number(v);
-    if (!isFinite(n)) return def;
-    return Math.max(min, Math.min(max, Math.round(n)));
-  }
-
   // Build a well-formed song record from partial input.
   function makeSong(data) {
     const t = nowISO();
-    const beats = clampNum(data.beats_per_measure, 1, 12, 4);
     return {
       id: data.id || uuid(),
       title: (data.title || '').trim(),
@@ -112,13 +103,6 @@
       chords_used: Array.isArray(data.chords_used) ? data.chords_used : [],
       lyrics_raw: data.lyrics_raw || '',
       rhythm_pattern: (data.rhythm_pattern || '').trim(),
-      bpm: clampNum(data.bpm, 30, 300, 100),
-      beats_per_measure: beats,
-      // Count-in defaults to one measure when unset/blank.
-      count_in_beats: clampNum(
-        (data.count_in_beats === undefined || data.count_in_beats === null || data.count_in_beats === '')
-          ? beats : data.count_in_beats,
-        0, 16, beats),
       hide_chords: !!data.hide_chords,
       tags: Array.isArray(data.tags) ? data.tags : [],
       created_at: data.created_at || t,
@@ -133,7 +117,6 @@
       artist: 'Traditional',
       default_key: 'Am',
       rhythm_pattern: 'D-DU-UDU (6/8 feel)',
-      bpm: 76, beats_per_measure: 3, count_in_beats: 3,
       tags: ['classic', 'singalong'],
       lyrics_raw:
         'There [Am]is a [C]house in [D]New Or[F]leans\n' +
@@ -146,7 +129,6 @@
       artist: 'Bob Dylan',
       default_key: 'G',
       rhythm_pattern: 'D DU DU',
-      bpm: 72, beats_per_measure: 4, count_in_beats: 4,
       tags: ['easy', 'singalong'],
       lyrics_raw:
         '[G]Mama take this [D]badge off [Am]of me\n' +
@@ -162,7 +144,6 @@
       artist: 'Ukázka',
       default_key: 'Am',
       rhythm_pattern: 'DDUDU',
-      bpm: 120, beats_per_measure: 4, count_in_beats: 4,
       tags: ['ukázka'],
       lyrics_raw:
         '[Am]Malé [C]hodiny, spím [G]jak [F]zabitý\n' +

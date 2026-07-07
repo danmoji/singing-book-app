@@ -252,16 +252,22 @@ select.field-input { min-height: var(--tap); }
   padding: calc(20px + var(--safe-top)) 16px 40vh;
 }
 .perform-inner { max-width: 900px; margin: 0 auto; }
-.perform-title { color: var(--accent-2); font-size: 20px; margin: 0 0 16px; font-family: -apple-system, sans-serif; }
 .perform-render {
   color: #fff; font-size: 22px; line-height: 1.2;
 }
 .perform-render .chord { color: var(--chord); }
 .perform-render .lyric { color: #f7f7f7; }
-.perform-render.fit { line-height: 1.02; letter-spacing: -0.02em; }
-.perform-render.fit .ln.chordline { padding: 1px 0; }
+/* Fit mode: lines flow as one justified paragraph to pack the page.
+   Blank lines collapse to a dim separator dot between verses. */
+.perform-render.fit { line-height: 1.02; letter-spacing: -0.02em; text-align: justify; }
+.perform-render.fit .ln,
+.perform-render.fit .ln.chordline,
+.perform-render.fit .ln.lyric-only { display: inline; padding: 0; white-space: normal; }
+.perform-render.fit .ln::after { content: " "; }
+.perform-render.fit .ln.blank { height: auto; }
+.perform-render.fit .ln.blank::after { content: " · "; color: var(--muted); }
+.perform-render.fit .chunk { vertical-align: bottom; }
 .perform-render.fit .chrow { height: 1.15em; }
-.perform-render.fit .ln.blank { height: .5em; }
 .perform-endpad { height: 30vh; }
 
 .perform-controls {
@@ -283,8 +289,6 @@ select.field-input { min-height: var(--tap); }
   color: var(--text); border-radius: 12px; font-size: 18px; font-weight: 700;
 }
 .pc-btn:active { background: var(--accent); color: #1a1205; }
-.pc-btn.play { background: var(--accent); color: #1a1205; font-size: 22px; }
-.pc-btn.play.on { background: var(--accent-2); }
 .pc-strum { margin-left: auto; }
 .pc-rhythm {
   font-family: ui-monospace, monospace; font-weight: 700;

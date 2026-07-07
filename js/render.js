@@ -85,8 +85,10 @@
           }
         }
         const text = ch.text.length ? esc(ch.text) : '&nbsp;';
+        // Trailing zero-width space gives inline flow (Fit mode) a break
+        // opportunity between chunks; invisible in the flex layout.
         row += '<span class="chunk"><span class="chrow">' + chordHtml +
-               '</span><span class="lyric">' + text + '</span></span>';
+               '</span><span class="lyric">' + text + '</span></span>&#8203;';
       }
       row += '</div>';
       html += row;
