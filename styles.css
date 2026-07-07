@@ -171,6 +171,13 @@ small { color: var(--text-dim); font-weight: 400; }
 .chord-chip:active { background: var(--accent); color: #1a1205; }
 .muted { color: var(--muted); }
 
+.toggle-row {
+  display: flex; align-items: center; gap: 10px;
+  min-height: var(--tap); margin: 6px 0 4px;
+  color: var(--text); font-size: 16px;
+}
+.toggle-row input { width: 24px; height: 24px; accent-color: var(--accent); }
+
 .perform-btn {
   width: 100%; min-height: 60px; margin: 18px 0;
   background: var(--accent); color: #1a1205; border: none;

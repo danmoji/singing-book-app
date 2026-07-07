@@ -146,9 +146,11 @@
       chordsBox.appendChild(b);
     }
 
-    // Preview render (tappable chords).
+    $('#detail-hidechords').checked = !!s.hide_chords;
+
+    // Preview render (tappable chords; honor hide_chords).
     const pv = $('#detail-preview');
-    pv.innerHTML = window.Render.render(s.lyrics_raw, delta, true);
+    pv.innerHTML = window.Render.render(s.lyrics_raw, delta, true, s.hide_chords);
     pv.querySelectorAll('.chord.tap').forEach(btn => {
       btn.addEventListener('click', () => openChordModal(btn.dataset.chord));
     });
@@ -537,6 +539,14 @@
     $('#detail-edit').addEventListener('click', () => openEditor(state.current));
     $('#detail-delete').addEventListener('click', deleteCurrent);
     $('#btn-perform').addEventListener('click', enterPerform);
+    $('#detail-hidechords').addEventListener('change', async (e) => {
+      if (!state.current) return;
+      state.current.hide_chords = e.target.checked;
+      const fresh = await DB.get(state.current.id);
+      if (fresh) { fresh.hide_chords = e.target.checked; fresh.updated_at = DB.nowISO(); await DB.put(fresh); }
+      state.songs = await DB.getAll();
+      renderDetail();
+    });
 
     // Editor
     $('#edit-cancel').addEventListener('click', () => {
