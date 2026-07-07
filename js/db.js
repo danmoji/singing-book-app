@@ -94,6 +94,7 @@
 
   // Coerce to a number within [min,max]; fall back to def when blank/invalid.
   function clampNum(v, min, max, def) {
+    if (v === undefined || v === null || v === '') return def;
     const n = Number(v);
     if (!isFinite(n)) return def;
     return Math.max(min, Math.min(max, Math.round(n)));
