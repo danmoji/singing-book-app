@@ -337,6 +337,16 @@ select.field-input { min-height: var(--tap); }
 .menu-note { color: var(--text-dim); font-size: 13px; line-height: 1.5; margin: 14px 0 0; }
 .menu-status { color: var(--ok); font-size: 14px; margin: 10px 0 0; text-align: center; min-height: 18px; }
 
+.settings-section { margin-bottom: 18px; }
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0; }
+.settings-label { color: var(--text); font-size: 15px; }
+.inline-stepper { display: flex; align-items: center; gap: 10px; }
+.step-btn.small { width: 40px; height: 40px; font-size: 18px; }
+.stepper-val { min-width: 34px; text-align: center; font-weight: 800; color: var(--accent-2); font-size: 17px; }
+.seg-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.seg-btn { min-height: 40px; padding: 0 12px; background: var(--bg-3); border: none; color: var(--text-dim); font-size: 14px; font-weight: 700; }
+.seg-btn.active { background: var(--accent); color: #1a1205; }
+
 /* ------------------------------ toast ---------------------------------- */
 .toast {
   position: fixed; left: 50%; bottom: calc(90px + var(--safe-bottom));

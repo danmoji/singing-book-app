@@ -28,8 +28,8 @@
   const PREF = {
     get fontSize() { return parseInt(localStorage.getItem('pref.fontSize') || '22', 10); },
     set fontSize(v) { localStorage.setItem('pref.fontSize', String(v)); },
-    get speed() { return parseInt(localStorage.getItem('pref.speed') || '3', 10); },
-    set speed(v) { localStorage.setItem('pref.speed', String(v)); }
+    get formatMode() { return localStorage.getItem('pref.formatMode') === 'fit' ? 'fit' : 'normal'; },
+    set formatMode(v) { localStorage.setItem('pref.formatMode', v === 'fit' ? 'fit' : 'normal'); }
   };
 
   // ------------------------------ navigation -------------------------------
@@ -516,6 +516,11 @@
   function openModal(sel) { $(sel).hidden = false; }
   function closeModal(el) { el.hidden = true; }
 
+  function syncSettingsUI() {
+    $('#set-font-val').textContent = PREF.fontSize;
+    $$('#set-format .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === PREF.formatMode));
+  }
+
   /* ============================ HELPERS ================================= */
   function escapeHtml(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -527,7 +532,7 @@
     $('#search-input').addEventListener('input', applyFilter);
     $('#sort-select').addEventListener('change', applyFilter);
     $('#btn-add').addEventListener('click', () => openEditor(null));
-    $('#btn-menu').addEventListener('click', () => { $('#menu-status').textContent=''; openModal('#menu-modal'); });
+    $('#btn-menu').addEventListener('click', () => { $('#menu-status').textContent=''; syncSettingsUI(); openModal('#menu-modal'); });
 
     // Detail nav
     $$('[data-nav="list"]').forEach(b => b.addEventListener('click', () => show('view-list')));
@@ -575,6 +580,10 @@
     $('#perform-scroll').addEventListener('click', () => { toggleScroll(); scheduleHideControls(); });
 
     // Backup
+    $('#set-font-up').addEventListener('click', () => { PREF.fontSize = Math.min(48, PREF.fontSize + 2); syncSettingsUI(); });
+    $('#set-font-down').addEventListener('click', () => { PREF.fontSize = Math.max(12, PREF.fontSize - 2); syncSettingsUI(); });
+    $$('#set-format .seg-btn').forEach(b =>
+      b.addEventListener('click', () => { PREF.formatMode = b.dataset.mode; syncSettingsUI(); }));
     $('#btn-export').addEventListener('click', exportSongs);
     $('#btn-import').addEventListener('click', () => $('#import-file').click());
     $('#import-file').addEventListener('change', (e) => {

@@ -204,7 +204,27 @@
     <div class="modal-backdrop" data-close-modal></div>
     <div class="modal-card">
       <button class="modal-close" data-close-modal aria-label="Close">✕</button>
-      <h3 class="chord-modal-name">Backup &amp; data</h3>
+      <h3 class="chord-modal-name">Settings &amp; Backup</h3>
+
+      <div class="settings-section">
+        <span class="section-label">Display</span>
+        <div class="settings-row">
+          <span class="settings-label">Default font size</span>
+          <div class="inline-stepper">
+            <button id="set-font-down" class="step-btn small" aria-label="Smaller">A−</button>
+            <span id="set-font-val" class="stepper-val">22</span>
+            <button id="set-font-up" class="step-btn small" aria-label="Larger">A＋</button>
+          </div>
+        </div>
+        <div class="settings-row">
+          <span class="settings-label">Default formatting</span>
+          <div class="seg-toggle" id="set-format">
+            <button type="button" data-mode="normal" class="seg-btn">Normal</button>
+            <button type="button" data-mode="fit" class="seg-btn">Fit to screen</button>
+          </div>
+        </div>
+      </div>
+
       <button id="btn-export" class="wide-btn">⬇  Export songs (JSON)</button>
       <button id="btn-import" class="wide-btn">⬆  Import songs (JSON)</button>
       <input id="import-file" type="file" accept="application/json,.json" hidden />
