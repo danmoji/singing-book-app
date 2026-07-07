@@ -359,12 +359,12 @@
     $('#perform-rhythm').textContent = s.rhythm_pattern || '—';
     const box = $('#perform-render');
     box.innerHTML = window.Render.render(s.lyrics_raw, delta, false, s.hide_chords);
-    applyFormat(PREF.formatMode);
     state.perform.bpm = (state.current.bpm) || 100;
     $('#bpm-val').textContent = state.perform.bpm;
     $('#perform-scroll').scrollTop = 0;
     stopScroll();
     show('view-perform');
+    applyFormat(PREF.formatMode);
     requestWakeLock();
     scheduleHideControls();
   }
