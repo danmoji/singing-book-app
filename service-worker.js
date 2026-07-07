@@ -3,7 +3,7 @@
  * Song data lives in IndexedDB (not here); this only caches static assets.
  * Bump CACHE_NAME whenever shell files change to force an update.
  * ============================================================================= */
-const CACHE_NAME = 'campfire-songbook-v1';
+const CACHE_NAME = 'campfire-songbook-v2';
 
 const SHELL = [
   './',
@@ -13,6 +13,7 @@ const SHELL = [
   './js/chords.js',
   './js/db.js',
   './js/render.js',
+  './js/metronome.js',
   './js/app.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
