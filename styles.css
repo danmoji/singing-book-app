@@ -258,6 +258,10 @@ select.field-input { min-height: var(--tap); }
 }
 .perform-render .chord { color: var(--chord); }
 .perform-render .lyric { color: #f7f7f7; }
+.perform-render.fit { line-height: 1.02; letter-spacing: -0.02em; }
+.perform-render.fit .ln.chordline { padding: 1px 0; }
+.perform-render.fit .chrow { height: 1.15em; }
+.perform-render.fit .ln.blank { height: .5em; }
 .perform-endpad { height: 30vh; }
 
 .perform-controls {
