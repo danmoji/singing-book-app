@@ -168,21 +168,34 @@
     </div>
 
     <div id="perform-controls" class="perform-controls">
-      <button id="perform-exit" class="pc-btn" aria-label="Exit performance">✕</button>
-      <div class="pc-group">
-        <span class="pc-caption">Font</span>
-        <button id="font-down" class="pc-btn" aria-label="Smaller font">A−</button>
-        <button id="font-up" class="pc-btn" aria-label="Larger font">A＋</button>
+      <div class="pc-row">
+        <button id="perform-exit" class="pc-btn" aria-label="Exit performance">✕</button>
+        <div class="pc-group">
+          <span class="pc-caption">BPM</span>
+          <button id="bpm-down" class="pc-btn" aria-label="Slower">−</button>
+          <span id="bpm-val" class="pc-val">100</span>
+          <button id="bpm-up" class="pc-btn" aria-label="Faster">＋</button>
+        </div>
+        <button id="play-toggle" class="pc-btn play" aria-label="Play/pause">▶</button>
+        <div class="pc-group pc-strum">
+          <span class="pc-caption">Strum</span>
+          <span id="perform-rhythm" class="pc-rhythm">—</span>
+        </div>
       </div>
-      <div class="pc-group pc-strum">
-        <span class="pc-caption">Strum</span>
-        <span id="perform-rhythm" class="pc-rhythm">—</span>
-      </div>
-      <div class="pc-group">
-        <span class="pc-caption">Scroll</span>
-        <button id="speed-down" class="pc-btn" aria-label="Slower">🐢</button>
-        <button id="play-toggle" class="pc-btn play" aria-label="Play/pause auto-scroll">▶</button>
-        <button id="speed-up" class="pc-btn" aria-label="Faster">🐇</button>
+      <div class="pc-row">
+        <div class="pc-group">
+          <span class="pc-caption">Font</span>
+          <button id="font-down" class="pc-btn" aria-label="Smaller font">A−</button>
+          <span id="font-val" class="pc-val">22</span>
+          <button id="font-up" class="pc-btn" aria-label="Larger font">A＋</button>
+        </div>
+        <div class="pc-group">
+          <span class="pc-caption">Format</span>
+          <div class="seg-toggle" id="fmt-toggle">
+            <button type="button" data-mode="normal" class="seg-btn">Normal</button>
+            <button type="button" data-mode="fit" class="seg-btn">Fit</button>
+          </div>
+        </div>
       </div>
     </div>
     <div id="perform-hint" class="perform-hint">Tap anywhere to pause / resume · controls hide automatically</div>
