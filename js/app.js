@@ -255,6 +255,9 @@
     $('#f-artist').value = song ? song.artist : '';
     populateKeySelect($('#f-key'), song ? song.default_key : 'C');
     $('#f-rhythm').value = song ? song.rhythm_pattern : '';
+    $('#f-bpm').value = song && song.bpm != null ? song.bpm : '';
+    $('#f-beats').value = song && song.beats_per_measure != null ? song.beats_per_measure : '';
+    $('#f-countin').value = song && song.count_in_beats != null ? song.count_in_beats : '';
     $('#f-lyrics').value = song ? song.lyrics_raw : '';
     $('#f-chords').value = song ? (song.chords_used || []).join(', ') : '';
     $('#f-tags').value = song ? (song.tags || []).join(', ') : '';
@@ -319,6 +322,9 @@
       artist: $('#f-artist').value.trim(),
       default_key: $('#f-key').value,
       rhythm_pattern: $('#f-rhythm').value.trim(),
+      bpm: $('#f-bpm').value,
+      beats_per_measure: $('#f-beats').value,
+      count_in_beats: $('#f-countin').value,
       lyrics_raw: $('#f-lyrics').value,
       chords_used: chords,
       tags
